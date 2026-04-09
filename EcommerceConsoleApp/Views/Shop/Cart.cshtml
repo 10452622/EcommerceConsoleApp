@@ -1,0 +1,19 @@
+﻿@model List<EcommerceConsoleApp.Models.CartItem>
+
+<h2>Your Cart</h2>
+
+@if (!Model.Any())
+{
+    <p>Cart is empty.</p>
+}
+else
+{
+    foreach (var item in Model)
+    {
+        <p>@item.Product.Name x @item.Quantity = @item.TotalPrice.ToString("C")</p>
+    }
+
+    <p><strong>Total: @Model.Sum(c => c.TotalPrice).ToString("C")</strong></p>
+
+    <a href="/Shop/Checkout">Checkout</a>
+}
